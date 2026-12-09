@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "ASH EVENTS — Phase 3 REST APIs",
+    "description": "Postman collection for testing Services, Gallery, Enquiries (PENDING default), and Status Updates.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get Services Catalog",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/services"
+      }
+    },
+    {
+      "name": "2. Get Gallery Items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/gallery"
+      }
+    },
+    {
+      "name": "3. Submit New Customer Enquiry (Default PENDING)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Ananya Deshmukh\",\n  \"mobileNumber\": \"9823012345\",\n  \"email\": \"ananya@example.com\",\n  \"mainServiceId\": \"flower-decoration\",\n  \"subcategoryName\": \"Mandap Decoration\",\n  \"eventDate\": \"2026-12-28\",\n  \"eventLocation\": \"Amravati\",\n  \"eventType\": \"Wedding & Reception\",\n  \"description\": \"Pastel pink and peach floral mandap setup for morning muhurt.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/enquiries"
+      }
+    },
+    {
+      "name": "4. List Enquiries",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/enquiries"
+      }
+    },
+    {
+      "name": "5. Update Enquiry Status (Admin Workflow)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CONTACTED\",\n  \"adminNotes\": \"Called customer and discussed pastel mandap sizing.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/enquiries/1/status"
+      }
+    }
+  ]
+}
